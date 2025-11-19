@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Codeovertcp Voice Agent</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="app">
+      <header>
+        <h1>Codeovertcp Voice Agent</h1>
+        <p class="subtitle">
+          Speak or type instructions like “open file README.md” or “write file notes.txt with content …”
+        </p>
+      </header>
+
+      <section class="panel voice-panel">
+        <div class="voice-controls">
+          <button id="micButton" class="primary">Start Listening</button>
+          <span id="micStatus">Speech recognition idle</span>
+        </div>
+        <p class="hint">
+          Supported browsers: Chrome, Edge, or anything with the Web Speech API. You can still type commands manually.
+        </p>
+      </section>
+
+      <section class="panel command-panel">
+        <label for="commandInput">Recognized / typed command</label>
+        <textarea
+          id="commandInput"
+          rows="3"
+          placeholder='Examples: "open file README.md" or "write file scratch.txt with content hello world"'
+        ></textarea>
+        <div class="panel-actions">
+          <button id="sendButton" class="primary">Send Command</button>
+          <button id="clearButton" type="button">Clear</button>
+        </div>
+      </section>
+
+      <section class="panel log-panel">
+        <div class="panel-header">
+          <h2>Agent Log</h2>
+        </div>
+        <ul id="log"></ul>
+      </section>
+
+      <section class="panel file-panel">
+        <div class="panel-header">
+          <h2>File Preview</h2>
+          <button id="refreshFiles" type="button">Refresh Listing</button>
+        </div>
+        <div class="file-meta">
+          <strong>Path:</strong>
+          <span id="filePath">No file opened yet.</span>
+        </div>
+        <pre id="fileViewer" class="file-viewer">Use "open file &lt;path&gt;" to load content here.</pre>
+      </section>
+
+      <section class="panel editor-panel">
+        <div class="panel-header">
+          <h2>Quick Edit</h2>
+        </div>
+        <label for="editPath">Target file path</label>
+        <input id="editPath" type="text" placeholder="e.g. notes/ideas.txt" />
+        <label for="editContent">File contents</label>
+        <textarea id="editContent" rows="6" placeholder="File contents will load here."></textarea>
+        <div class="panel-actions">
+          <button id="loadFileButton" type="button">Load</button>
+          <button id="saveFileButton" class="primary" type="button">Save</button>
+        </div>
+      </section>
+
+      <section class="panel files-panel">
+        <div class="panel-header">
+          <h2>Repository Files</h2>
+        </div>
+        <ul id="fileTree"></ul>
+      </section>
+    </main>
+
+    <template id="logEntryTemplate">
+      <li class="log-entry">
+        <div class="log-command"></div>
+        <div class="log-response"></div>
+      </li>
+    </template>
+
+    <script type="module" src="app.js"></script>
+  </body>
+</html>
+

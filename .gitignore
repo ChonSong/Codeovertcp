@@ -1,0 +1,17 @@
+# Node / tooling
+node_modules/
+dist/
+.turbo/
+
+# Env and logs
+.env
+*.log
+*.tmp
+*.temp
+
+# Editor artifacts
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+
